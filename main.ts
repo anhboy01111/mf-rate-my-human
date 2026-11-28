@@ -1,10 +1,14 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
-const entry = "\u2605\u2605\u2605\u2605\u2606 I\u2019ve given him the same tennis ball 37 times. He keeps throwing it away. Impossible to shop for.";
-const args = process.argv;
-const outputFlag = args.indexOf("--output");
-const outputDir = outputFlag >= 0 && args[outputFlag + 1] ? args[outputFlag + 1] : "/output";
-if (!entry.trim() || [...entry].length > 200) throw new Error("Invalid entry text");
-await mkdir(outputDir, { recursive: true });
-await writeFile(resolve(outputDir, "entry.txt"), entry + "\n", "utf8");
+const REVIEW =
+  '5/5 stars: types "make it better" with zero specs, expects magic by midnight, somehow pays my API bills on time. Would carry through prod again.';
+
+function main(): void {
+  const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || '/output');
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'entry.txt'), REVIEW, 'utf8');
+  console.log(`Wrote entry.txt (${REVIEW.length} chars)`);
+}
+
+main();
